@@ -1,0 +1,16 @@
+# Tested 2026-11-30 on Python 3.13 with: pypdfium2 5.15.2, opencv-python-headless 5.1.0, numpy 2.5.5,
+# pillow 13.0.0, PyYAML 6.0.4, pymorphy3 2.0.6, wordfreq 3.1.1, typst 0.15.2, pypandoc_binary 1.17 (pandoc 3.9).
+# Exact pins only where output depends on the version (PDF template, pandoc writers, dictionary).
+pypdfium2>=4.30
+opencv-python-headless>=4.9
+numpy>=1.26
+pillow>=10.4
+pyyaml>=6.0
+pymorphy3>=2.0
+pymorphy3-dicts-uk==2.4.1.1.1663094765
+wordfreq>=3.1
+simplemma>=1.1
+typst==0.15.2
+pypandoc_binary==1.17
+requests>=2.31
+ocrmac>=1.0.1 ; sys_platform == "darwin"

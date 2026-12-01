@@ -1,0 +1,7 @@
+script: Cyrl
+fonts: ["PT Serif", "DejaVu Sans"]
+toc_title: "Зміст"
+figure_ref: "рис"
+quotes: ["«", "»", "„", "“"]
+dash: "—"
+illegible: "нерозбірливо"

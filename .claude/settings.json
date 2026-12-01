@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(./mb *)",
+      "Bash(./mb)",
+      "Bash(bash setup.sh)"
+    ]
+  }
+}

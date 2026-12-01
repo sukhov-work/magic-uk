@@ -1,0 +1,173 @@
+en,uk,alts,forbidden,pos,lock,conf,note
+spade|spades,піка,піковий,,n,N,high,"Назва карти: «піковий туз», у переліках «туз пік». Народне «вино» лише в примовках, якщо в оригіналі сленг"
+heart|hearts,чирва,чирвовий|черва|червовий,,n,N,high,«чирвова дама»
+diamond|diamonds,бубна,бубновий,,n,N,high,«бубнова десятка»; народне «дзвінка» лише в примовках
+club|clubs,трефа,трефовий,,n,N,high,"«трефовий валет»; народне «жир», «хрест» лише в примовках"
+suit,масть,,,n,Y,high,
+ace,туз,,,n,Y,high,
+king,король,,,n,Y,high,
+queen,дама,краля,,n,N,high,"«краля» розмовне, для примовок"
+jack|knave,валет,нижник,,n,N,high,«нижник» діалектне
+joker,джокер,,,n,Y,high,
+court card|face card|picture card,фігурна карта,фігура|картинка,,n,N,med,
+spot card|pip card,числова карта,фоска,,n,N,med,«фоска» з лексикону картярів: молодша карта
+deck|pack,колода,,,n,F,high,
+card,карта,,,n,F,high,"Гральна карта завжди «карта», не «картка»"
+packet,пачка,стосик,,n,N,med,Невелика частина колоди в руці
+pile,купка,стос|стосик,,n,N,med,"Карти, що лежать на столі"
+face,лице,лицьовий бік,,n,F,med,Лице карти; інші значення за змістом
+back,сорочка,,рубашка,n,F,high,Сорочка карти; інші значення за змістом
+face up|face-up,лицем догори,лицем угору|лицьовим боком догори,,phr,N,high,
+face down|face-down,сорочкою догори,лицем донизу|лицем униз,,phr,N,high,
+top card,верхня карта,,,n,Y,high,
+bottom card,нижня карта,,,n,Y,high,
+shuffle,тасувати,перетасувати|перетасовувати|стасувати,,v,N,high,
+shuffle,тасування,,тасовка,n,N,high,
+cut,зняти,знімати|зрізати|зняття,,v,N,high,Про колоду. Мотузку чи папір «розрізати»
+complete the cut,завершити зняття,покласти нижню частину зверху,,phr,N,med,
+deal,роздавати,роздати|здавати|здати|роздача|здача|викладати|викласти,,v,F,high,Одну карту на стіл можна й «покласти»
+ribbon spread,стрічка,розкласти стрічкою,,n,N,med,
+fan,віяло,,,n,Y,high,«розкрийте карти віялом»
+square up|square the deck|square the cards,вирівняти колоду,вирівняти|підрівняти,,v,N,med,
+turnover,переворот,перевернути|перевертати,,n,N,med,
+riffle,гортати,прогортати|гортання|рифл,,v,N,low,"Провести пальцем по торцю колоди, щоб карти зіскакували по одній"
+dealing position,позиція для роздачі,,,n,Y,med,
+mechanic's grip|dealing grip,шулерський хват,хват механіка|хват для роздачі,,n,N,low,mechanic = шулер
+biddle grip|end grip|overhand grip,хват згори,хват Бідла,,n,N,low,
+sleight of hand,спритність рук,,ловкість рук,n,Y,high,
+sleight,прийом,маніпуляція|хитрість,,n,N,med,
+double lift,подвійний підйом,,,n,Y,high,Засвідчено в укр. джерелах
+triple lift,потрійний підйом,,,n,Y,high,
+double turnover,подвійний переворот,,,n,Y,med,
+palm,палмінг,палмувати|запалмувати|сховати в долоні|ховати в долоні|долоня,пальмировка|пальміровка,n,N,med,Прийом: «палмінг». Частина руки: «долоня»
+classic palm,класичний палмінг,,,n,Y,med,
+finger palm,пальцевий палмінг,палмінг у пальцях,,n,N,low,
+thumb palm,палмінг великим пальцем,,,n,Y,low,
+force,форсування,форсувати|нав'язати|нав'язувати,форсировка,n,N,high,Про карту. Інші значення за змістом
+classic force,класичне форсування,,,n,Y,med,
+riffle force,форсування гортанням,рифл-форсування,,n,N,low,
+cross-cut force|crisscross force|cut force,форсування хрест-навхрест,,,n,Y,low,
+forcing deck,форсувальна колода,,,n,Y,med,
+equivoque|magician's choice,вибір фокусника,еківок,,n,N,low,
+false shuffle,фальшиве тасування,удаване тасування,,n,N,high,Засвідчено в укр. джерелах
+false cut,фальшиве зняття,удаване зняття,,n,N,high,Засвідчено в укр. джерелах
+riffle shuffle|dovetail shuffle,тасування гортанням,рифл-тасування,,n,N,low,Усталеного укр. терміна немає; перше вживання з англійським у дужках
+overhand shuffle,тасування з руки в руку,звичайне тасування,,n,N,low,
+hindu shuffle,індійське тасування,,,n,Y,med,
+faro shuffle|weave shuffle,фаро-тасування,фаро|тасування фаро,,n,N,med,
+zarrow shuffle,тасування Зарроу,,,n,Y,med,
+undercut,підрізати,підрізання|нижнє зняття,,v,N,low,
+slip cut,зняття зі зсувом,,,n,Y,low,
+bridge,місток,,,n,N,med,Вигин колоди
+pass|shift,вольт,,,n,F,med,Лише про прийом classic pass. «Pass the deck» = передати колоду
+glide,глайд,зсув|зсування,,n,N,low,
+control,контроль,контролювати|проконтролювати|вивести,,n,N,high,
+break,розрив,проміжок|брейк,,n,N,low,"Щілина в колоді, яку тримає палець"
+pinky break|little finger break,розрив під мізинцем,розрив мізинцем,,n,N,low,
+thumb break,розрив великим пальцем,,,n,Y,low,
+jog,виступ,джог,,n,N,low,"Карта, що трохи виступає з колоди"
+injog,виступ до себе,,,n,Y,low,
+outjog,виступ від себе,,,n,Y,low,
+key card,ключова карта,,,n,Y,high,
+locator card|locator,карта-орієнтир,орієнтир,,n,N,low,
+top change,верхня підміна,,,n,Y,low,
+switch,підміна,підмінити|замінити,,n,N,med,
+deck switch,підміна колоди,,,n,Y,med,
+bottom deal,роздача знизу,здача знизу,,n,N,med,
+second deal,роздача другої карти,здача другої,,n,N,med,
+crimp,загин,кримп,,n,N,low,Ледь помітно загнутий ріжок чи край карти
+stack,розклад,стек,,n,N,low,Заздалегідь складений порядок карт
+stacked deck|prearranged deck|set-up deck,колода з розкладом,підготовлена колода|заряджена колода,,n,N,med,
+memorized deck|mnemonic deck,запам'ятана колода,,,n,Y,med,
+elmsley count,рахунок Елмслі,,,n,Y,med,
+cull,непомітний відбір,відібрати|кал,,n,N,low,
+peek|glimpse,підглянути,підглядання|підгледіти|крадькома глянути,,v,N,med,
+thumb count,відлік великим пальцем,,,n,Y,low,
+pinky count,відлік мізинцем,,,n,Y,low,
+load,заряд,зарядити|заряджати|закласти,,n,N,low,
+steal,непомітно забрати,поцупити|забрати|вкрасти,,v,N,low,
+ditch,позбутися,скинути,,v,N,low,
+lapping,скидання на коліна,,,n,Y,low,
+sleeving,ховання в рукав,скидання в рукав,,n,N,low,
+french drop,французьке скидання,французький дроп,,n,N,low,
+flourish,флориш,ефектний прийом|оздоба,,n,N,low,"Прийом напоказ, без секрету"
+gaff|gaffed card,трюкова карта,гаф,,n,N,med,
+gimmick,секретний пристрій,гімік|пристрій,,n,N,low,
+gaffed deck|trick deck,трюкова колода,,,n,Y,high,
+marked deck|marked cards,краплена колода,краплені карти|мічена колода,,n,N,high,
+stripper deck,конусна колода,колода зі скосом,,n,N,low,
+svengali deck,колода Свенгалі,,,n,Y,high,
+one-way deck|one-way backs,колода з односпрямованою сорочкою,,,n,Y,low,
+cold deck,підмінна колода,холодна колода,,n,N,low,
+short card,коротка карта,,,n,Y,med,
+double-backed card|double backer,карта з двома сорочками,,,n,Y,med,
+double-faced card|double facer,двобічна карта,карта з двома лицями,,n,N,med,
+duplicate card|duplicate,дублікат,,,n,Y,high,
+thumb tip,напальчник,,,n,Y,high,Засвідчено в укр. джерелах
+silk|handkerchief,хустинка,хустка|шовкова хустка|носовичок,,n,N,high,
+wand|magic wand,чарівна паличка,паличка,,n,N,high,
+close-up mat,килимок,,,n,Y,med,
+cups and balls,кубки й кульки,стаканчики й кульки|чашки й кульки,,n,N,low,
+shell game|thimblerig,наперстки,,,n,Y,high,
+three-card monte,три карти,три листки,,n,N,low,
+linking rings,зчеплені кільця,китайські кільця,,n,N,med,
+sponge balls,губчасті кульки,поролонові кульки,,n,N,med,
+half dollar,пів долара,,,n,Y,med,Перше вживання: «монета в пів долара (half dollar)»
+billet,записка,папірець,,n,N,med,
+effect,ефект,,,n,F,high,
+method,метод,секрет|спосіб,,n,F,high,
+routine,номер,програма|композиція,,n,N,med,
+trick,фокус,трюк,,n,N,high,
+production,поява,добути|видобути,,n,N,high,
+vanish,зникнення,зникати|зникнути,,n,N,high,
+transposition,переміщення,транспозиція|обмін місцями,,n,N,med,
+levitation,левітація,,,n,Y,high,
+restoration,відновлення,відновити,,n,N,high,
+penetration,проникнення,проходження|пройти крізь,,n,N,high,
+transformation|color change|colour change,перетворення,перетворити|зміна,,n,N,high,
+prediction,передбачення,,,n,Y,high,
+reveal|revelation,відкриття,відкрити|розкрити|показати|фінал,,n,N,med,"Мить, коли глядач бачить карту"
+exposure|expose,викриття,викрити,,n,N,med,Розголошення секрету
+out,запасний вихід,,,n,F,low,
+convincer,переконливий штрих,доказ,,n,F,low,
+sucker trick|sucker effect,фокус-пастка,фокус із підступом,,n,N,low,
+self-working,без спритності рук,автоматичний,,adj,N,low,«фокус без спритності рук (self-working)»
+misdirection,відволікання уваги,відвертання уваги|відвернення уваги|відвернути увагу|відволікти увагу,,n,N,high,
+patter,примовки,текст|словесний супровід|примовляння,,n,N,low,"Те, що фокусник каже під час номера"
+presentation,подача,виконання,,n,N,med,
+setup|set-up,підготовка,приготування|підготувати,,n,N,high,
+angles,кути огляду,ракурс,,n,N,med,
+magician|conjurer|conjuror,фокусник,ілюзіоніст|маг|чарівник,,n,N,high,
+performer,виконавець,фокусник|артист,,n,N,high,
+spectator,глядач,глядачка,,n,N,high,
+volunteer,доброволець,помічник|помічниця,,n,N,high,
+audience,публіка,глядачі|зала|присутні,,n,N,high,
+stooge|confederate,підставна особа,спільник|підсадний,,n,N,med,
+layman|laymen|lay audience,непосвячені,звичайні глядачі|пересічний глядач,,n,N,med,
+card sharp|cardsharp|card cheat|sharper,шулер,шахрай,,n,N,high,
+close-up magic|close-up,мікромагія,фокуси зблизька|магія зблизька|зблизька,,n,N,med,
+stage magic,сценічна магія,сценічні фокуси,,n,N,high,
+parlor magic|parlour magic,салонна магія,салонні фокуси,,n,N,med,
+mentalism,менталізм,,,n,Y,high,
+mentalist,менталіст,,,n,Y,high,
+book test,книжковий тест,,,n,Y,med,
+cold reading,холодне читання,,,n,Y,med,
+selected card|chosen card|selection,вибрана карта,обрана карта|загадана карта,,n,N,high,
+thumb,великий палець,,,n,Y,high,
+forefinger|index finger|first finger,вказівний палець,,,n,Y,high,У старих книжках пальці нумерують: first = вказівний
+middle finger|second finger,середній палець,,,n,Y,high,
+ring finger|third finger,безіменний палець,підмізинний палець,,n,N,high,
+little finger|pinky|fourth finger,мізинець,,,n,Y,high,
+inch|inches,дюйм,,,n,Y,high,«2 дюйми (5 см)»
+ambitious card,Амбітна карта,,,title,Y,med,
+card to pocket,Карта в кишені,,,title,Y,med,
+oil and water,Олія й вода,,,title,Y,med,
+triumph,Тріумф,,,title,F,med,Лише як назва сюжету
+do as i do,"Роби, як я",,,title,Y,med,
+ace assembly|four aces,Збирання тузів,чотири тузи,,title,N,med,
+torn and restored,розірване й відновлене,,,title,Y,med,
+cut and restored rope,розрізана й відновлена мотузка,,,title,Y,med,
+move,рух,прийом|хід,,n,F,med,"Іменник: окремий рух або прийом. «secret move» — «таємний рух»"
+coin,монета,монетка,,n,N,high,
+billiard ball,більярдна куля,більярдна кулька|куля|кулька,більярдний шар,n,N,high,
+billiard ball color change|billiard ball colour change,Зміна кольору більярдної кулі,,,title,Y,med,Назва прийому з розділу про кулі

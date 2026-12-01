@@ -1,0 +1,28 @@
+# A work's input, intermediate files and output never enter the repository.
+/works/*
+!/works/README.md
+/input/
+/work/
+/src/
+/out/
+/figures/
+/state/
+/build/
+/runs/
+/glossary/glossary.csv
+/glossary/dnt.txt
+/config.yaml
+/NEXT_SESSION_PROMPT.md
+/KICKOFF.md
+/.claude/claude-docs/
+/.claude/settings.local.json
+# Rendered per work by ./mb agents
+/.claude/agents/
+
+# Environment
+/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+/DECISIONS.md

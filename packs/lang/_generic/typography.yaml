@@ -1,0 +1,9 @@
+# Typography of a target language. A language pack overrides any of these keys, a work's profile.yaml
+# (typography: {key: value}) any of the pack's.
+script: ""                 # ISO 15924 code of the script (Latn, Cyrl, Grek, ...); empty = not checked
+fonts: ["PT Serif", "DejaVu Sans"]
+toc_title: ""               # title of the table of contents; empty = the typesetter's own word for the target language
+figure_ref: ""             # stem of the word used for "Fig." in references; empty = only the number is checked
+quotes: []                 # preferred quotation marks, outer pair then inner pair; empty = not checked
+dash: ""                   # the dash used between clauses; empty = not checked
+illegible: "illegible"     # word used in [illegible: ...] markers
