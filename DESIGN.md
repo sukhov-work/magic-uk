@@ -146,7 +146,7 @@ A figure line in a page from a scan: `[[FIG c2 | n=12 | cap=…]]`, where `c2` n
 
 ### Worker protocol
 
-A worker gets the role's prompt, rendered for this work, and one message. `./mb agents` writes the prompts to `state/agents/<role>.md` for reading and installs them for Claude Code; the `cli` backend renders a fresh copy into `work/logs/` for each run, and the `api` backend sends the api-mode version directly. The message holds the item ids, plus mode lines such as `View mode: tiles.` or `Repair: …`. The worker writes the item files, runs `./mb -w <work> check-page …` or `check-unit …` until the check passes, and ends with one line: `OK …` or `FAIL <id>: <reason>`. The engine trusts the marker, never the line.
+A worker gets the role's prompt, rendered for this work, and one message. `./mb agents` writes the prompts to `state/agents/<role>.md` for reading and installs them for Claude Code; the `cli` backend renders a fresh copy into `work/logs/` for each run, and the `api` backend sends the api-mode version directly. The message holds the item ids, plus mode lines such as `View mode: tiles.` or `Repair: …`. The worker writes the item files, runs `check-page …` or `check-unit …` by the command prefix its prompt gives (`./mb -w <work>` for a subagent in the engine folder, the engine's `mb` by absolute path for a headless worker in its workspace) until the check passes, and ends with one line: `OK …` or `FAIL <id>: <reason>`. The engine trusts the marker, never the line.
 
 ### Backends
 
@@ -164,11 +164,11 @@ A headless worker is confined to its work. The process starts in the workspace f
 
 ### Prompts
 
-`./mb agents` renders each role's prompt from five sources, in this order: the role template (`mbk/templates/<role>.md`), the content-integrity section (always present: `mbk/templates/integrity.md`, or the language pack's version of it in the role's working language, `prompts/integrity.<role>.md`), the language pack's section for the role, each domain pack's `prompt_notes.md` and, for the translator, editor and reviewer, its `STYLE.<target>.md`, and the work's own notes (`state/layout_notes.md`). It writes `state/agents/<role>.md`, and installs copies with Claude Code front matter in `.claude/agents/`, which is generated and ignored by git.
+`./mb agents` renders each role's prompt from these sources, in this order: the role template (`mbk/templates/<role>.md`), the content-integrity section (always present: `mbk/templates/integrity.md`, or the language pack's version of it in the role's working language, `prompts/integrity.<role>.md`), the language pack's section for the role, each domain pack's `prompt_notes.md` and, for the translator, editor and reviewer, its `STYLE.<target>.md`, and the work's own notes (`state/layout_notes.md`). It writes `state/agents/<role>.md`, and installs copies with Claude Code front matter in `.claude/agents/`, which is generated and ignored by git.
 
 ### Checks
 
-Each check in `mbk/checks/` declares a code, a severity and what it needs: nothing, a language, or a domain pack. `check-unit` runs the checks that apply to the profile. A language pack's `lang.py` supplies word forms and its own checks; a domain pack's `checks.py` supplies notation checks. A check waived in more than a third of the units is reported as broken, not as passed.
+Each check in `mbk/checks/` declares a code, a severity and what it needs: nothing, a language, or a domain pack. `check-unit` runs the checks that apply to the profile. A language pack's `lang.py` supplies word forms and its own checks; a domain pack's `checks.py` supplies notation checks. A check waived in at least three units and in more than a third of them is reported as broken, not as passed.
 
 A waiver silences a judgment, never the structure. The checks that prove nothing was dropped (segment ids and their order, an empty segment, a figure line, a leftover marker, an untranslated segment, a missing target file) cannot be waived, in a waiver file or through the `api` backend. The report lists every waiver in force with its reason, and every waiver that was refused.
 
@@ -211,13 +211,15 @@ As of release 1.0.0, 2026-12-01, on one Apple Silicon Mac.
 |---|---|
 | The engine reproduces the first full run | Verified. On a copy of that run: the merge gives the same 70 unit files byte for byte, the checks give 0 errors with no waiver added, the assembled text is byte-identical, the PDF has 556 pages. |
 | Every check and script works offline | Verified: 197 tests, and `./mb selftest` with a synthetic scan and a born-digital text in a language pair without a pack. |
-| A born-digital text runs end to end on headless `claude` workers | Verified live: 7,089 words, English to Ukrainian, 3 of 3 units through translate, edit and review; four formats built. |
-| The same on headless `codex` workers, into a language without a pack | Verified live: 1,105 words, English to German; three formats built. |
+| A born-digital text runs end to end on headless `claude` workers | Verified live: 7,089 words, English to Ukrainian, 3 of 3 units through translate, edit and review; four formats built. That run preceded worker confinement; afterwards one unit went through all three stages again, each role on its own model. |
+| The same on headless `codex` workers, into a language without a pack | Verified live on the released command lines: 1,105 words, English to German, all three stages; three formats built. |
 | A headless worker cannot write outside its work | Verified live for writes into the engine and into another work on both command lines, with one gap: the `codex` setting that closes the temporary folders was checked with its sandbox tool, not in a model run. |
 | A role runs only on the model its profile names | Verified live after the advisor was switched off: an Opus edit worker and the Fable reviewers each ran on their own model alone. The pilot's first translate and edit stages ran before the switch and did consult a second model. |
 | The four HTTP providers work | Assumed. No key existed on the build machine; each driver is tested against a local stub that asserts the request shape from the vendor's documentation. |
 | Transcription works through the `cli` and `api` backends | Assumed. Covered by tests with stand-in workers; never run live. |
-| A scanned book runs end to end on 1.0 | Assumed. The first full run used the earlier engine; 1.0 reproduces its results from its files but did not transcribe or translate it again. |
+| A scan runs end to end in a Claude Code session | Verified live on a small scale: a new session took a 3-page synthetic scan with two drawings from transcription to PDF, EPUB and FB2 in 23 minutes, with the generated roles on Opus 5.5 and Fable at `xhigh` and 0 check errors. |
+| A full scanned book runs end to end on this version | Assumed. The first full run used the earlier engine; this version reproduces its results from its files but did not transcribe or translate it again. |
+| A running session loads newly rendered roles | Verified once: the roles appeared several minutes after `./mb agents`; a delegation in the first seconds failed with "Agent type not found". |
 | The translations read well and are right | Assumed. Only the pipeline's own checks and reviewers say so. No person has read an edition against its source. The stricter number check of 1.0 flags one segment of the first full run for a look. |
 | It runs on Linux, and on Python 3.9 to 3.12 | Assumed. Every file compiles under 3.9; tests ran on 3.13 on macOS. |
 

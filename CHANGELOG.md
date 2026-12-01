@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.1 (2026-12-01)
+
+Corrections found by running the released version.
+
+- A check is reported as broken only when it was waived in at least three units as well as in more than a third of them. One waiver in a one-unit work no longer counts.
+- The build's title warning says when to ignore it: a work whose only top heading is a chapter heading.
+- `.gitignore` covers files that tools started by a session leave in the folder (`.serena/`, `*.egg-info/`, `uv.lock`).
+- `scripts/leakcheck.py --skip WORK` leaves out a work made from the engine's own test text.
+- README: the tested table states what ran on the released code. A new Claude Code session took a 3-page scan to a built edition. One unit ran through all three stages on confined `claude` workers, and a whole short text on confined `codex` workers. The statement about `codex` confinement no longer claims a live refusal that was checked only with its sandbox tool.
+- README and runbook: a running session loads newly rendered worker roles within a few minutes; no restart is needed.
+- Runbook, contributor guide and pack guide brought in line with 1.0.0's behaviour: confined workers, `./mb profile`, `redo --keep`, `WAIT`, images copied by `./mb new`, the base-language fallback for packs.
+
 ## 1.0.0 (2026-12-01)
 
 The first public release. The engine grew out of one run, a 228-page scanned book translated from English to Ukrainian, and now takes any work, any language pair and three kinds of worker.
@@ -60,7 +72,7 @@ The first public release. The engine grew out of one run, a 228-page scanned boo
 
 - Merge interleaves numbered steps laid across facing pages (`layout: {steps_across_spread: …}`), joins paragraphs across page breaks, writes a step-order report, and cuts units at headings and at file boundaries.
 - A check registry: each check declares a code, a severity, what it needs and its kind. Built in: segment ids, empty segments, figures, untranslated text, footnotes, leftover markers, length ratio, protected code, links, placeholders and front matter, numbers, figure references, source-script words, quotes, dashes, glossary terms, first use of a coinage, forbidden patterns.
-- Waivers per segment; a check waived in more than a third of the units is reported as broken. The checks that prove nothing was dropped cannot be waived, and the report lists every waiver.
+- Waivers per segment; a check waived in at least three units and in more than a third of them is reported as broken. The checks that prove nothing was dropped cannot be waived, and the report lists every waiver.
 - Numbers compare as whole tokens: `15` in the source is not satisfied by `150` in the target.
 - A repeated segment id fails the structure check.
 - A title row written with capitals matches only that form. `./mb freeze` warns when the work's title is not a glossary row; `./mb build` warns when a work with one top heading shows another title.
@@ -81,6 +93,6 @@ The first public release. The engine grew out of one run, a 228-page scanned boo
 
 **Tests and tools**
 
-- 197 tests in `tests/`; `./mb selftest` pushes a synthetic scan (English to Ukrainian, both packs) and a Markdown file (English to German, no pack) through every script.
+- 198 tests in `tests/`; `./mb selftest` pushes a synthetic scan (English to Ukrainian, both packs) and a Markdown file (English to German, no pack) through every script.
 - `scripts/leakcheck.py` proves no text of any work is in the tracked files.
 - A CI workflow for macOS and Ubuntu.

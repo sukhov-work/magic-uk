@@ -37,7 +37,7 @@ How far it has been proven, in short. An earlier version of the engine translate
 | A computer | A Mac with Apple Silicon: the only machine it was run on. Scans use Apple Vision, the text recognition built into macOS, as a second reading of every page; text sources do not need it. An Intel Mac and Linux have not been tried by hand. |
 | Python | 3.9 or newer: `setup.sh` tries `python3.13` down to `python3.10`, then `python3`. Tested with 3.13. |
 | Disk | About 2 GB more for the optional figure detector (PyTorch and one model). |
-| One way to run the language models | Claude Code, Anthropic's command-line agent, signed in to an account that offers the models Opus 5.5 and Fable: this is the default and the best-tested way. Or the `claude` or `codex` command line run without a session. Or an API key for Anthropic, OpenAI or Google, or the address of an OpenAI-compatible server; this last way has not been run with real keys. |
+| One way to run the language models | Claude Code, Anthropic's command-line agent, signed in to an account that offers the models Opus 5.5 and Fable: this is the default way, and the one the full book ran on. Or the `claude` or `codex` command line run without a session. Or an API key for Anthropic, OpenAI or Google, or the address of an OpenAI-compatible server; this last way has not been run with real keys. |
 
 Get the code and install once:
 
@@ -82,6 +82,8 @@ This is the default way: a Claude Code session orchestrates the run. It follows 
 The same message resumes an interrupted run: open a new session in the repository folder and paste it again. The run's state is files in the work's folder, so a new session picks up where the last one stopped. To stop a run, end the session; workers already started finish their piece or time out.
 
 The repository's `.claude/settings.json` lets the session run `./mb` commands and edit files without asking each time. It asks before anything else.
+
+The session writes each worker's instructions into `.claude/agents/` for the work in hand. A session that is already running loads them by itself within a few minutes; a worker started in the first seconds fails with "Agent type not found". If you see that, wait a few minutes and tell the session to start the worker again. Starting a session in this folder can also leave files of its own tools behind, such as `.serena/` or `uv.lock`; git ignores them.
 
 With several works, `./mb works` lists them, `./mb use NAME` selects one, and `./mb -w NAME <command>` acts on one without selecting it.
 
@@ -178,7 +180,7 @@ backend: cli
 
 How headless workers are kept in bounds:
 
-- A worker starts in its own work's folder. It can write only there, and it can run the engine only for that work. The `claude` worker is held by its permission settings and the `codex` worker by its sandbox; a write into the engine and into another work was refused in a live run of each.
+- A worker starts in its own work's folder. It can write only there, and it can run the engine only for that work. The `claude` worker is held by its permission settings: in a live run, a write into the engine and one into another work were both refused. The `codex` worker is held by its sandbox: a write into the engine was refused live, and the setting that closes its temporary folders was checked with Codex's sandbox tool, not in a model run.
 - A role runs on the model its profile names and on no other. Claude Code's advisor, a second model a session may consult, is switched off for workers; `advisor: true` on a role allows it.
 - An effort level your account does not offer for a model fails the worker at once. The vendor's message is in `works/<name>/work/logs/`, and `./mb run` names the log.
 
@@ -201,7 +203,7 @@ A language pack, `packs/lang/<code>/`, teaches the engine one target language: a
 |---|---|---|
 | `packs/lang/uk` | Ukrainian | Style guide, 110 forbidden patterns, word forms through pymorphy3, four Ukrainian checks. |
 | `packs/lang/_generic` | any other target language | General rules in place of a pack. |
-| `packs/domain/card-magic` | card magic | 172 English-Ukrainian glossary rows, card-notation checks, notes for the workers. |
+| `packs/domain/card-magic` | card magic | 172 English-Ukrainian glossary rows, card-notation checks, notes for the workers, and the subject's style rules for Ukrainian. |
 
 A target language without a pack gets `_generic`: general instructions, no script or quotation-mark checks, no forbidden patterns, and word forms from the simplemma lemmatizer when it knows the language, else from word stems. The session can draft a pack for a new language from `_generic`; the strategy then says the pack is unreviewed. `packs/README.md` describes every file of a pack.
 
@@ -237,7 +239,7 @@ Every key and its default is in `DEFAULTS` in `mbk/common.py`; `DESIGN.md` expla
 - pages that disagree with the OCR check, and figures a transcriber flagged;
 - units with illegible spots, units not edited or not reviewed, units still failing a check;
 - every waiver in force (a check silenced for one block, with its reason), and every waiver that was refused: the checks that prove nothing was dropped cannot be waived;
-- checks waived in more than a third of the units, which therefore count as broken; terms rendered two ways; coined terms; pages that were skipped;
+- checks waived in at least three units and in more than a third of them, which therefore count as broken; terms rendered two ways; coined terms; pages that were skipped;
 - every translator and editor note;
 - the counters, the models and tokens of `cli` and `api` runs, and the session's decision log.
 
@@ -257,7 +259,7 @@ To resume: a session starts again from `./mb status` with the same message as ab
 
 ## What was tested and what was not
 
-On an Apple Silicon Mac, `./mb selftest` ran in 18 seconds and the 197 tests in `tests/` in 142 seconds.
+On an Apple Silicon Mac, `./mb selftest` ran in 18 seconds and the 198 tests in `tests/` in 151 seconds.
 
 | What | Status |
 |---|---|
@@ -267,9 +269,10 @@ On an Apple Silicon Mac, `./mb selftest` ran in 18 seconds and the 197 tests in 
 | Merge, word forms, checks, page check, prompts, scheduler, build | Passes: `tests/test_merge.py`, `test_lang.py`, `test_checks.py`, `test_pagecheck.py`, `test_agents.py`, `test_sched.py`, `test_build.py` |
 | Making and selecting works, glossary seeding, `./mb doctor` | Passes: `tests/test_workspace.py`, `test_doctor.py` |
 | The `api` loop (repairs, retries, waivers, interruption) and the `cli` loop with stand-in `claude` and `codex` programs | Passes: `tests/test_runner.py`, with an offline fake provider |
-| A full scanned book end to end on the `claude-code` backend | Ran once, before this release: 228 pages, English to Ukrainian, every phase. The 1.0 engine reproduces that run's units, checks and assembled text exactly; its transcription and translation were not run again on 1.0. No person has yet read that edition against the source. |
-| A born-digital text through the `cli` backend with the `claude` command line | Ran live: a 7,089-word story from Markdown, English to Ukrainian, with the Ukrainian pack. Translate, edit and review passed on 3 of 3 units in 12, 8 and 3 minutes; PDF, EPUB, FB2 and Markdown built. |
-| The same backend with the `codex` command line, into a language without a pack | Ran live: a 1,105-word text, English to German. All three stages passed at effort `medium`; PDF, EPUB and Markdown built. |
+| A scan end to end in a Claude Code session, the default way | Ran live on this version, on a small scale: a new session, given the message above, took a 3-page synthetic scan with two drawings from transcription to PDF, EPUB and FB2 by itself in 23 minutes. Its workers ran on Opus 5.5 and Fable at `xhigh`; the checks ended with 0 errors. |
+| A full scanned book | Ran once, on the version before this one: 228 pages, English to Ukrainian, every phase. This version reproduces that run's units, checks and assembled text from its files; it did not transcribe or translate the book again. No person has yet read that edition against the source. |
+| A born-digital text through the `cli` backend with the `claude` command line | Ran live: a 7,089-word story from Markdown, English to Ukrainian, with the Ukrainian pack; PDF, EPUB, FB2 and Markdown built. All 3 units passed translate, edit and review before workers were confined to their work. After that change, one unit of about 2,300 words was translated, edited and reviewed again in 4, 3 and 2 minutes, each role on its own model. |
+| The same backend with the `codex` command line, into a language without a pack | Ran live on this version: a 1,105-word text, English to German, through all three stages at effort `medium`; PDF, EPUB and Markdown built. |
 | Directed repair (`./mb run <stage> --ids … --note …`) | Ran live on both command lines, one unit each. |
 | The `api` backend with real keys (`anthropic`, `openai`, `google`, `openai-compatible`) | Not run. No keys existed on the build machine: the four providers are tested only against a local stub that checks the request shapes taken from each vendor's documentation (`tests/test_backends.py`). Expect to fix something on the first live call. |
 | Transcription through the `cli` or `api` backend | Not run live; covered by tests with stand-in workers only. |

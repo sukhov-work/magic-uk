@@ -26,3 +26,8 @@ __pycache__/
 .DS_Store
 .pytest_cache/
 /DECISIONS.md
+
+# Left behind by tools that a session in this folder may start
+/.serena/
+*.egg-info/
+/uv.lock

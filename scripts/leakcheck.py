@@ -1,7 +1,8 @@
 """Before a push: prove that no text of any work is in the files git tracks.
 
 Compares word n-grams of every tracked text file with the source and target units of every
-workspace. Run from the repository root: python scripts/leakcheck.py [--n 8]. Exit 1 on overlap."""
+workspace. Run from the repository root: python scripts/leakcheck.py [--n 8] [--skip WORK ...]. Exit 1 on overlap.
+--skip leaves out a work made from the engine's own test text, such as a demo built from the selftest's scan."""
 import pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -31,8 +32,8 @@ def work_text(path):
     return FIGLINE.sub(lambda m: m.group(1) or "", COMMENT.sub(" ", read(path)))
 
 
-def work_files():
-    roots = [p for p in (ROOT / "works").glob("*") if p.is_dir()] + [ROOT]
+def work_files(skip=()):
+    roots = [p for p in (ROOT / "works").glob("*") if p.is_dir() and p.name not in skip] + [ROOT]
     for r in roots:
         for sub in ("src", "out", "work"):
             d = r / sub
@@ -44,10 +45,16 @@ def work_files():
 
 def main(argv):
     n = int(argv[argv.index("--n") + 1]) if "--n" in argv else 8
+    skip = set()
+    if "--skip" in argv:
+        for a in argv[argv.index("--skip") + 1:]:
+            if a.startswith("--"):
+                break
+            skip.add(a)
     tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
     tracked = [ROOT / t for t in tracked if t and (ROOT / t).suffix in TEXT]
     protected, nfiles = set(), 0
-    for f in work_files():
+    for f in work_files(skip):
         protected |= grams(work_text(f), n)
         nfiles += 1
     if not nfiles:
@@ -60,7 +67,7 @@ def main(argv):
             bad += 1
             print(f"LEAK {f.relative_to(ROOT)}: {len(hit)} shared {n}-word sequences")
     print(f"LEAKCHECK: {len(tracked)} tracked files against {nfiles} workspace files, {n}-word sequences: "
-          + ("clean" if not bad else f"{bad} files overlap"))
+          + ("clean" if not bad else f"{bad} files overlap") + (f" (skipped: {' '.join(sorted(skip))})" if skip else ""))
     return 1 if bad else 0
 
 

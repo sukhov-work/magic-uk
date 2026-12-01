@@ -1,6 +1,6 @@
 # Language packs and domain packs
 
-A language pack teaches the engine one target language. A domain pack teaches it one subject. Both are folders of plain files, and the work's profile names them: `lang_pack` (empty means `packs/lang/<target code>/` if it exists, else `_generic`) and `domain_packs` (a list). `GLOSSARY_SCHEMA.md` in this folder gives the glossary columns and the rules for choosing a term.
+A language pack teaches the engine one target language. A domain pack teaches it one subject. Both are folders of plain files, and the work's profile names them: `lang_pack` (empty means `packs/lang/<target code>/` if it exists, else the base language's pack for a regional code such as `pt-br`, else `_generic`) and `domain_packs` (a list). `GLOSSARY_SCHEMA.md` in this folder gives the glossary columns and the rules for choosing a term.
 
 ## Language pack: `packs/lang/<code>/`
 
@@ -39,6 +39,7 @@ Prompt files take `{{name}}` and `{{#if name}} … {{else}} … {{/if}}`. The na
 - `glossary.en-uk.csv`: 172 English-Ukrainian rows, from attested usage to coinages marked `conf=low`. There is no glossary for any other pair.
 - `term_heads.en.txt`: 57 head nouns such as `shuffle`, `palm`, `force`, `deck`.
 - `prompt_notes.md`: what each role must know about a text people perform from: hands, fingers, directions, counts, difficulty stars, card notation, wordplay that counts letters.
+- `STYLE.uk.md`: the card-magic rules for Ukrainian: card names, hands, patter, magicians' names.
 - `checks.py`: `CARD` (shorthand such as `AS` or `10H` must appear as the target's rank letter and suit symbol; rank letters are known for uk, ru, de, fr, nl and pl) and `SUIT` (every suit symbol of the source stays). A mask keeps card shorthand out of the number check.
 
 ## Draft a language pack with a model

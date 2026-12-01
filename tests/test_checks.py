@@ -112,6 +112,14 @@ def test_broken_check(workspace):
     assert summary["broken_checks"] == ["NUMBER"] and summary["units_with_errors"] == ["u003"]
 
 
+def test_one_waiver_in_a_small_work_is_not_broken(workspace):
+    ws = workspace
+    write_units(ws, {"u001": [("Deal 15 cards.", "Роздайте карти.")]}, waivers={"u001": [("NUMBER", "u001.001")]})
+    out = mb(ws, "check-all")
+    assert "BROKEN CHECK" not in out
+    assert json.loads((ws / "build" / "qa_summary.json").read_text(encoding="utf-8"))["broken_checks"] == []
+
+
 def test_waived_in_a_third_is_not_broken(workspace):
     ws = workspace
     write_units(ws, {

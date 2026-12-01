@@ -1,7 +1,7 @@
 """check-unit / check-all: mechanical checks that replace a human proofreader's first pass.
 The checks live in mbk/checks/ and in the packs; this module runs them, applies waivers and
 reports. A waiver never silences structure (checks.NO_WAIVER). check-all also reports a check
-waived in more than a third of the units as broken."""
+waived in at least three units and in more than a third of them as broken."""
 import collections, csv, re, sys
 from . import checks, common as C, terms
 
@@ -127,7 +127,7 @@ def check_all(argv):
             minority = {v: x for v, x in c.items() if v != main_v and x / tot < 0.25}
             if minority:
                 variants.append((k, main_v, n, {v: (x, where[k][v][:8]) for v, x in minority.items()}))
-    broken = sorted(c for c, n in waived.items() if n > len(us) / 3)
+    broken = sorted(c for c, n in waived.items() if n >= 3 and n > len(us) / 3)
     C.BUILD.mkdir(exist_ok=True)
     with open(C.BUILD / "qa_issues.tsv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t")

@@ -132,8 +132,9 @@ def _one_title(parts, title):
     tops = [p[2:].strip() for p in parts if p.startswith("# ") and "\n" not in p.strip()]
     norm = lambda s: " ".join(s.split()).casefold()
     if norm(title) and len(tops) == 1 and norm(tops[0]) != norm(title):
-        print(f"  WARN: the work's one top-level heading «{tops[0]}» and the profile's title «{title}» differ: "
-              "write the title one way (a pos=title row in the glossary, the same text in profile.yaml)")
+        print(f"  WARN: the work's one top-level heading «{tops[0]}» and the profile's title «{title}» differ. "
+              "If that heading is the work's own title, write it one way (a pos=title row in the glossary, "
+              "the same text in profile.yaml); if it is a chapter heading, ignore this")
 
 
 def _stick_to_figures(body):
