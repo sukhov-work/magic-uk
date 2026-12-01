@@ -131,7 +131,7 @@ DEFAULTS = {
     "title": "",
     "author": "",
     "colophon": "",
-    "cover_page": 1,
+    "cover_page": 0,              # for a scan: the PDF page that is the cover of the e-books; 0 = no cover
     "paper": "a5",
     "font_size_pt": 10.5,
     "typography": {},             # keys of the language pack's typography.yaml set for this work alone

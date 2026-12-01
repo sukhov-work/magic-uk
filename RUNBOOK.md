@@ -72,13 +72,13 @@ When `./mb status` says BEHIND or OVER BUDGET, act in this order:
    - Packs: language pack (or drafted and unreviewed), domain packs.
    - Adaptation: measures (keep or convert), names (spelling rule), titles of other works, translator's notes (when), typography, how the reader is addressed.
    - Passes: editor pass, accuracy review.
-   - Formats, title, author.
+   - Formats, title, author, and the cover: for a scan, which PDF page is the work's cover (`cover_page`), or none. The default is none; a text page used as a cover puts untranslated text on the e-book.
    - Workers: backend, model and effort per role.
    - Time: the probe's estimate against the budget.
 8. Set the profile to match: `source_type`, `transcribe`, `content` (`docs` for a documentation folder), `lang_pack`, `domain_packs`, `layout`, `number_words`, `view_mode`, `pages_per_batch`, `editor_pass`, `accuracy_pass`, `formats`, `title`, `author`, `colophon`, `paper`, `parallel`, `roles`. Then `./mb profile` lists every key with its value, marks with `*` what differs from the default, and fails on a value of the wrong shape.
 9. Seed the glossary. `./mb new --domain` already did it for the packs it named. After you change `domain_packs`, `./mb seed` writes `glossary/glossary.csv` from each pack's glossary for this language pair; it refuses to replace a glossary that holds terms, and `./mb seed --force` replaces it.
 10. `./mb agents`. It renders each role's instructions into `state/agents/` and installs them in `.claude/agents/`. Read its summary lines: the language pack, the domain packs, and the roles that got generic language sections. A running session loads the new roles by itself within a few minutes; a delegation started seconds after the files were written fails with `Agent type not found`. Check with `/agents`, and if a role is still missing when you need it, ask the owner to restart the session and paste the start message again.
-11. Model check, for roles on the `claude-code` backend. Start two throwaway delegations with the message `Units: none. This is a configuration smoke test: there is no unit. Do not run any command and do not read any file. Reply with the single line: FAIL none: smoke test`. One goes to `translator`, one to `reviewer`, each with the model and effort of rule 3. Run `./mb agent-model <output file>` on both; the path is in each completion notice. Expected with the defaults: `claude-opus-5-5 effort=xhigh` and `claude-fable-5-2 effort=xhigh`. Anything else: log it, correct the call parameters, repeat once. If it still differs, continue with the closest setting and put the difference at the top of your final message. For roles on `cli` or `api`: `./mb backends` must print `usable=yes` for each.
+11. Model check, for roles on the `claude-code` backend. Start two throwaway delegations with the message `Units: none. This is a configuration smoke test: there is no unit. Do not run any command and do not read any file. Reply with the single line: FAIL none: smoke test`. One goes to `translator`, one to `reviewer`, each with the model and effort of rule 3. Run `./mb agent-model <output file>` on both; the path is in each completion notice. A delegation that ran in the foreground gives no notice: its transcript is the newest `.jsonl` file in this session's `subagents/` folder under `~/.claude/projects/`. Expected with the defaults: `claude-opus-5-5 effort=xhigh` and `claude-fable-5-2 effort=xhigh`. Anything else: log it, correct the call parameters, repeat once. If it still differs, continue with the closest setting and put the difference at the top of your final message. For roles on `cli` or `api`: `./mb backends` must print `usable=yes` for each.
 12. With `strategy` in `human_gates` (the default): show the owner the strategy in a few lines, give the path of `state/strategy.md`, and wait for a yes. Apply what they change and log it. Without the gate, log the strategy in one line with `./mb log` and continue.
 
 ## P1 Ingest (target 8 minutes)
@@ -135,7 +135,7 @@ When `./mb status` says BEHIND or OVER BUDGET, act in this order:
 
 ## P3c Pilot, then title rows
 
-1. Translate a pilot of three units: `./mb next translate --n 3`, one `translator` per line (a packet may hold more than one short unit).
+1. Translate a pilot of three units, or the whole work when it has fewer: `./mb next translate --n 3`, one `translator` per line (a packet may hold more than one short unit).
 2. Read the pilot units next to their source: terms in running text, voice, typography, notes.
 3. Now add `pos=title` rows for titles and named items that recur or are referred to elsewhere, in the form the pilot settled. Correct any row the pilot showed wrong.
 4. `./mb freeze`, then `./mb check-unit --all --quiet`. Pilot units that now fail return to the queue by themselves.
@@ -173,7 +173,7 @@ When `./mb status` says BEHIND or OVER BUDGET, act in this order:
 
 1. `./mb check-all` must exit clean.
 2. `./mb build` must print `BUILD OK` and `VERIFY OK`. If the PDF step fails, read the Typst error: it names a line in `build/book.typ`. Find the unit that produced it and fix its Markdown (usually an unbalanced `*`, `[` or `$`), then build again.
-3. The eye check, when `pdf` is in `formats`: `./mb peek build 1-6`, plus two ranges of six pages with figures from the middle and the end (`./mb peek build 60-65`). Read each sheet for the narrow points, one at a time:
+3. The eye check, when `pdf` is in `formats`: `./mb peek build 1-6`, plus two ranges of six pages with figures from the middle and the end (`./mb peek build 60-65`); for a PDF of a dozen pages or fewer, every page. Read each sheet for the narrow points, one at a time:
    - each step sits directly above its own drawing;
    - every heading keeps its trailing symbols on its own line;
    - the title has one form on the title page, in the contents and in the first heading;

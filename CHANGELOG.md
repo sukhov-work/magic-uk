@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2 (2026-12-01)
+
+Found by a session that ran the default path from a work with nothing prepared.
+
+- `cover_page` defaults to 0, no cover. With the old default a scan whose first page is text got an untranslated page as its e-book cover. The strategy step now decides the cover.
+- Runbook: where a worker's transcript is when it ran in the foreground; the pilot and the eye check on a work of one unit or a few pages.
+- README: the default path's row describes the run that started from `./mb new` alone and stopped for the owner's yes. The settings table lists `cover_page`.
+
 ## 1.0.1 (2026-12-01)
 
 Corrections found by running the released version.

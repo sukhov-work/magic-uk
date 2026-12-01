@@ -83,7 +83,7 @@ The same message resumes an interrupted run: open a new session in the repositor
 
 The repository's `.claude/settings.json` lets the session run `./mb` commands and edit files without asking each time. It asks before anything else.
 
-The session writes each worker's instructions into `.claude/agents/` for the work in hand. A session that is already running loads them by itself within a few minutes; a worker started in the first seconds fails with "Agent type not found". If you see that, wait a few minutes and tell the session to start the worker again. Starting a session in this folder can also leave files of its own tools behind, such as `.serena/` or `uv.lock`; git ignores them.
+The session writes each worker's instructions into `.claude/agents/` for the work in hand. A session that is already running loads them by itself within a few minutes; a worker started in the first seconds fails with "Agent type not found". If you see that, wait a few minutes and tell the session to start the worker again. Tools that your Claude Code setup starts with a session may leave files of their own in this folder; git ignores the ones seen so far.
 
 With several works, `./mb works` lists them, `./mb use NAME` selects one, and `./mb -w NAME <command>` acts on one without selecting it.
 
@@ -229,6 +229,7 @@ The profile is `works/<name>/profile.yaml`, one list of settings; only `roles` a
 | `typography` | empty | Overrides the language pack for one work: contents title, quotation marks, dash, the word for "Fig.", fonts. Use it for a language without a pack or a script the bundled fonts lack. |
 | `view_mode` | `full` | `tiles` shows transcribers each page in two halves, for small print. |
 | `paper` | `a5` | PDF paper size, a Typst name such as `a4` or `us-letter`. |
+| `cover_page` | 0 | For a scan: the page of the PDF to use as the cover of the e-books. 0 means no cover. The session sets it in the strategy when the scan has a cover page. |
 
 Every key and its default is in `DEFAULTS` in `mbk/common.py`; `DESIGN.md` explains them.
 
@@ -269,7 +270,7 @@ On an Apple Silicon Mac, `./mb selftest` ran in 18 seconds and the 198 tests in 
 | Merge, word forms, checks, page check, prompts, scheduler, build | Passes: `tests/test_merge.py`, `test_lang.py`, `test_checks.py`, `test_pagecheck.py`, `test_agents.py`, `test_sched.py`, `test_build.py` |
 | Making and selecting works, glossary seeding, `./mb doctor` | Passes: `tests/test_workspace.py`, `test_doctor.py` |
 | The `api` loop (repairs, retries, waivers, interruption) and the `cli` loop with stand-in `claude` and `codex` programs | Passes: `tests/test_runner.py`, with an offline fake provider |
-| A scan end to end in a Claude Code session, the default way | Ran live on this version, on a small scale: a new session, given the message above, took a 3-page synthetic scan with two drawings from transcription to PDF, EPUB and FB2 by itself in 23 minutes. Its workers ran on Opus 5.5 and Fable at `xhigh`; the checks ended with 0 errors. |
+| A scan end to end in a Claude Code session, the default way | Ran live on this version, twice, on a small scale: a 3-page synthetic scan with two drawings. In the second run nothing was prepared beyond `./mb new`. The session probed the scan, wrote its strategy, chose a domain pack, set the profile, wrote the workers' instructions, stopped for the owner's yes, and then built PDF, EPUB and FB2: about 20 minutes in all. The workers' transcripts show Opus 5.5 and Fable at `xhigh`; the checks ended with 0 errors. |
 | A full scanned book | Ran once, on the version before this one: 228 pages, English to Ukrainian, every phase. This version reproduces that run's units, checks and assembled text from its files; it did not transcribe or translate the book again. No person has yet read that edition against the source. |
 | A born-digital text through the `cli` backend with the `claude` command line | Ran live: a 7,089-word story from Markdown, English to Ukrainian, with the Ukrainian pack; PDF, EPUB, FB2 and Markdown built. All 3 units passed translate, edit and review before workers were confined to their work. After that change, one unit of about 2,300 words was translated, edited and reviewed again in 4, 3 and 2 minutes, each role on its own model. |
 | The same backend with the `codex` command line, into a language without a pack | Ran live on this version: a 1,105-word text, English to German, through all three stages at effort `medium`; PDF, EPUB and Markdown built. |
