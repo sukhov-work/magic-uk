@@ -34,7 +34,7 @@ The CI workflow (`.github/workflows/ci.yml`) runs `WITH_YOLO=0 bash setup.sh` an
 2. Add the module to `MODULES` in `mbk/adapters/__init__.py`. With `source_type: auto`, each `detect` is asked in that order, so a narrow detector goes before a broad one.
 3. Teach `./mb probe` the type: `main()` in `mbk/probe.py` branches on it.
 4. Map the file extension in `EXT` in `mbk/agents.py`, and add the type to `MARKUP` there when its markup must survive translation.
-5. Add the value to the `source_type` comment in `DEFAULTS`, the profile table in `DESIGN.md`, and the source table in `README.md`.
+5. Add the value to the `source_type` comment in `DEFAULTS`, the profile table in `DESIGN.md`, and the source table in `MANUAL.md`.
 6. Test in `tests/test_adapters.py`: make a small source inside the test, run `init`, and assert `INIT OK`, the page files, their `.ok` markers and `state/pages.json`. Add a damaged file that must give a one-line `ERROR`, never a traceback.
 
 ## Add a check

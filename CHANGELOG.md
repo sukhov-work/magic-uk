@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 (2026-12-01)
+
+- The code is under the MIT licence (`LICENSE`).
+- `README.md` is now a short start guide: what the tool does, what to know first, install, and the steps to a first translation. Everything else moved to the new `MANUAL.md`: sources and their limits, how a run is planned, backends, packs, settings, work after a run, what was tested, timings, and the licences of what the tool uses.
+- The manual gains the steps for fixing a sentence by hand.
+
 ## 1.0.2 (2026-12-01)
 
 Found by a session that ran the default path from a work with nothing prepared.

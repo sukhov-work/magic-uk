@@ -4,10 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mb-translate"
-version = "1.0.2"
+version = "1.0.3"
 description = "Translate a book, a document or a documentation folder from one language to another with language-model workers and mechanical checks."
 readme = "README.md"
 requires-python = ">=3.9"
+license = { text = "MIT" }
 dynamic = ["dependencies"]
 
 [tool.setuptools.dynamic]
